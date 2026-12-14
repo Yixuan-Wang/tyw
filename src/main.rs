@@ -1,7 +1,10 @@
 mod config;
+mod util;
+
+// Subcommands
+mod agent;
 mod py;
 mod tg;
-mod util;
 
 use std::path::PathBuf;
 
@@ -33,6 +36,9 @@ enum Commands {
     /// Telegram utilities
     #[command(subcommand)]
     Tg(tg::Commands),
+    /// Coding agent utilities
+    #[command(subcommand)]
+    Agent(agent::Commands),
 }
 
 fn main() -> Result<()> {
@@ -47,5 +53,6 @@ fn main() -> Result<()> {
     match cli.command {
         Commands::Py(command) => py::dispatch(&config.py, command),
         Commands::Tg(command) => tg::dispatch(&config.tg, command),
+        Commands::Agent(command) => agent::dispatch(command),
     }
 }
